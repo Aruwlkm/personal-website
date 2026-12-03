@@ -1,0 +1,4 @@
+site/messages/messages.log
+tests/results.json
+tests/screenshots/
+.DS_Store
