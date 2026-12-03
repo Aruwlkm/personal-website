@@ -1,0 +1,35 @@
+# --- Pages and errors ---
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# --- Force HTTPS (InfinityFree gives a free SSL certificate for the subdomain) ---
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  # HSTS: short max-age and no "preload" because freedev.app is a shared InfinityFree domain (review item C1)
+  Header always set Strict-Transport-Security "max-age=86400"
+</IfModule>
+
+# --- Never serve hidden files (.git, .env ...) or project notes ---
+<FilesMatch "^\.|\.(md|log|bak)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Text encoding ---
+AddDefaultCharset UTF-8
