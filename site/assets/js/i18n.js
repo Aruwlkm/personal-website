@@ -6,7 +6,7 @@
  */
 window.I18N = {
   en: {
-    person: { name: "Your Name", initials: "YN" },
+    person: { name: "Aruzhan Zhumabay", initials: "AZ" },
     nav: {
       home: "Home", education: "Education", portfolio: "Portfolio",
       activities: "Activities", plans: "Plans", contact: "Contact",
@@ -115,6 +115,7 @@ window.I18N = {
       errName: "Please enter your name (2–60 characters).",
       errEmail: "Please enter a valid email address.",
       errMessage: "Please write a message (10–1000 characters).",
+      errForm: "Please check the form: name 2–60 characters, a valid email, message 10–1000 characters.",
       success: "Thank you! Your message has been saved. I will reply by email.",
       error: "Sorry, something went wrong. Please try again later or contact me on GitHub.",
       tooMany: "Please wait a minute before sending another message.",
@@ -133,7 +134,7 @@ window.I18N = {
   },
 
   ru: {
-    person: { name: "Ваше Имя", initials: "ВИ" },
+    person: { name: "Аружан Жумабай", initials: "АЖ" },
     nav: {
       home: "Главная", education: "Образование", portfolio: "Портфолио",
       activities: "Увлечения", plans: "Планы", contact: "Контакты",
@@ -242,6 +243,7 @@ window.I18N = {
       errName: "Введите имя (от 2 до 60 символов).",
       errEmail: "Введите корректный адрес электронной почты.",
       errMessage: "Напишите сообщение (от 10 до 1000 символов).",
+      errForm: "Проверьте форму: имя от 2 до 60 символов, корректный email, сообщение от 10 до 1000 символов.",
       success: "Спасибо! Ваше сообщение сохранено. Я отвечу вам по email.",
       error: "Извините, что-то пошло не так. Попробуйте позже или напишите мне на GitHub.",
       tooMany: "Пожалуйста, подождите минуту перед следующим сообщением.",
@@ -260,7 +262,7 @@ window.I18N = {
   },
 
   kk: {
-    person: { name: "Есіміңіз", initials: "ЕС" },
+    person: { name: "Аружан Жұмабай", initials: "АЖ" },
     nav: {
       home: "Басты бет", education: "Білім", portfolio: "Портфолио",
       activities: "Қызығушылықтар", plans: "Жоспарлар", contact: "Байланыс",
@@ -369,6 +371,7 @@ window.I18N = {
       errName: "Атыңызды енгізіңіз (2–60 таңба).",
       errEmail: "Дұрыс email мекенжайын енгізіңіз.",
       errMessage: "Хабарлама жазыңыз (10–1000 таңба).",
+      errForm: "Форманы тексеріңіз: аты 2–60 таңба, дұрыс email, хабарлама 10–1000 таңба.",
       success: "Рақмет! Хабарламаңыз сақталды. Сізге email арқылы жауап беремін.",
       error: "Кешіріңіз, бірдеңе дұрыс болмады. Кейінірек қайталап көріңіз немесе маған GitHub арқылы жазыңыз.",
       tooMany: "Келесі хабарламаны жібермес бұрын бір минут күтіңіз.",

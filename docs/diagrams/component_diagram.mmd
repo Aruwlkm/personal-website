@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Client["Browser (client side)"]
+    HTML["6 HTML pages + 404<br/>semantic structure,<br/>English fallback text"]
+    CSS["assets/css/style.css<br/>dark-navy theme,<br/>responsive layout"]
+    I18N["assets/js/i18n.js<br/>all text: kk / ru / en"]
+    MAIN["assets/js/main.js<br/>language switch, menu,<br/>animations, form logic"]
+    LS[("localStorage<br/>site-lang")]
+  end
+  subgraph Server["InfinityFree hosting (server side)"]
+    HT[".htaccess<br/>HTTPS redirect, 404,<br/>security headers"]
+    PHP["contact.php<br/>validation, honeypot,<br/>rate limit"]
+    LOG[("messages/messages.log<br/>web access denied")]
+  end
+  HTML --> CSS
+  HTML --> MAIN
+  MAIN --> I18N
+  MAIN <--> LS
+  MAIN -- "POST /contact.php (HTTPS)" --> PHP
+  PHP --> LOG
+  HT -. protects .-> LOG

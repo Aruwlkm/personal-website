@@ -1,0 +1,12 @@
+flowchart TD
+  H["Home<br/>index.html"] --> E["Education<br/>education.html"]
+  H --> P["Portfolio<br/>portfolio.html"]
+  H --> A["Activities<br/>activities.html"]
+  H --> PL["Plans<br/>plans.html"]
+  H --> C["Contact<br/>contact.html"]
+  C --> PR["Privacy statement<br/>contact.html#privacy"]
+  C -. POST .-> PHP["contact.php<br/>(server)"]
+  X["Any wrong URL"] --> NF["404.html"]
+  L(("Language switcher<br/>ҚАЗ · РУС · ENG<br/>on every page"))
+  L -.- H
+  L -.- C

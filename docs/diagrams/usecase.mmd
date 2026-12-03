@@ -1,0 +1,15 @@
+flowchart LR
+  V(["Visitor<br/>(teacher, groupmate,<br/>employer)"])
+  O(["Owner<br/>(student)"])
+  subgraph Website
+    U1(["Read introduction"])
+    U2(["Switch language KK/RU/EN"])
+    U3(["View education"])
+    U4(["View subjects and projects"])
+    U5(["View activities and plans"])
+    U6(["Send a message"])
+    U7(["Read privacy statement"])
+    U8(["Read messages<br/>(File Manager)"])
+  end
+  V --- U1 & U2 & U3 & U4 & U5 & U6 & U7
+  O --- U8

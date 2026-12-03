@@ -54,8 +54,12 @@ function clean(string $value, int $max): string
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+    // Fix DEF-01: answer 405 directly (earlier version redirected to the form with HTTP 200).
+    http_response_code(405);
     header('Allow: POST');
-    finish(false, 'error', [], 405);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'Method Not Allowed';
+    exit;
 }
 
 // Honeypot: real people never fill this hidden field. Pretend success so bots learn nothing.

@@ -195,7 +195,7 @@
 
     // Result after a no-JavaScript submit (contact.php redirects back with ?status=)
     var status = new URLSearchParams(window.location.search).get("status");
-    var map = { sent: ["contact.success", "ok"], invalid: ["contact.errMessage", "bad"], wait: ["contact.tooMany", "bad"], error: ["contact.error", "bad"] };
+    var map = { sent: ["contact.success", "ok"], invalid: ["contact.errForm", "bad"], wait: ["contact.tooMany", "bad"], error: ["contact.error", "bad"] };
     if (map[status]) setStatus(map[status][0], map[status][1]);
 
     form.addEventListener("submit", function (e) {

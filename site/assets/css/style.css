@@ -323,4 +323,5 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   body { background: #fff; color: #000; }
   body::before { display: none; }
   .card { border-color: #999; background: none; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }

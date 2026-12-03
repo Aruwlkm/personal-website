@@ -1,0 +1,34 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (main.js)
+  participant D as i18n.js (KK/RU/EN text)
+  participant S as localStorage
+  participant P as contact.php (InfinityFree)
+  participant F as messages/messages.log
+
+  V->>B: Opens page (e.g. /portfolio.html)
+  B->>B: detectLang(): ?lang → saved → browser → en
+  B->>S: read "site-lang"
+  B->>D: get texts for language
+  B-->>V: Page shown in chosen language (html lang, title, labels)
+  V->>B: Clicks "ҚАЗ"
+  B->>D: applyLang("kk")
+  B->>S: save "kk"
+  B-->>V: Same page now in Kazakh, URL ?lang=kk
+
+  V->>B: Fills contact form and presses Send
+  B->>B: validate() name/email/message
+  alt invalid input
+    B-->>V: Error messages in current language
+  else valid
+    B->>P: POST (fetch) name, email, message, lang
+    P->>P: honeypot, rate limit, server validation
+    alt OK
+      P->>F: append JSON line
+      P-->>B: {ok:true}
+      B-->>V: "Thank you!" message
+    else wait / invalid / error
+      P-->>B: {ok:false, code}
+      B-->>V: Friendly error in current language
+    end
+  end
