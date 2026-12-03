@@ -103,7 +103,7 @@ window.I18N = {
       long1: "Become a software engineer who builds secure and user-friendly products.",
       long2: "Consider a master's degree, possibly abroad, to grow professionally and see how technology is taught in other countries.",
       long3: "Keep learning languages — Turkish now, and more later.",
-      quote: "I want technology to make everyday life easier for people around me. Smart Campus was my first small step in that direction."
+      quote: "A small step forward, every day."
     },
     contact: {
       title: "Contact",
@@ -231,7 +231,7 @@ window.I18N = {
       long1: "Стать инженером-программистом, который создаёт безопасные и удобные продукты.",
       long2: "Рассмотреть магистратуру, возможно за рубежом, чтобы расти профессионально и увидеть, как преподают технологии в других странах.",
       long3: "Продолжать изучать языки — сейчас турецкий, а дальше и другие.",
-      quote: "Я хочу, чтобы технологии делали повседневную жизнь людей вокруг меня проще. Smart Campus стал моим первым маленьким шагом в эту сторону."
+      quote: "Каждый день — хотя бы маленький шаг вперёд."
     },
     contact: {
       title: "Контакты",
@@ -359,7 +359,7 @@ window.I18N = {
       long1: "Қауіпсіз әрі ыңғайлы өнімдер жасайтын бағдарламалық инженер болу.",
       long2: "Кәсіби тұрғыда өсу және басқа елдерде технологияның қалай оқытылатынын көру үшін магистратураны, мүмкін шетелде, қарастыру.",
       long3: "Тіл үйренуді жалғастыру — қазір түрік тілі, кейін басқа тілдер.",
-      quote: "Технология айналамдағы адамдардың күнделікті өмірін жеңілдетсе деймін. Smart Campus — осы бағыттағы алғашқы кішкентай қадамым."
+      quote: "Күн сайын сәл болса да алға жылжу."
     },
     contact: {
       title: "Байланыс",
