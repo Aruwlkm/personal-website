@@ -240,18 +240,37 @@ with sync_playwright() as p:
     first = page.evaluate("document.activeElement.className")
     record("TC-15", "Accessibility basics: lang set, labels on fields, no empty buttons/links, heading order, first Tab = skip link", not issues and first == "skip-link", f"issues: {issues or 'none'}; first focus: {first}")
 
-    # T16 Colour contrast of main text pairs (WCAG AA >= 4.5:1)
-    def lum(h):
-        c = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]
-        c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-    def ratio(a, b):
-        la, lb = sorted([lum(a), lum(b)], reverse=True)
-        return round((la + 0.05) / (lb + 0.05), 2)
-    pairs = {"text/bg": ("#eaf0ff", "#07112a"), "muted/bg": ("#a7b6da", "#07112a"), "muted/card": ("#a7b6da", "#10204a"),
-             "accent/bg": ("#8fc8ff", "#07112a"), "button text/accent": ("#07112a", "#8fc8ff"), "gold/bg": ("#f4c66a", "#07112a"), "error/card": ("#ff9c9c", "#10204a")}
-    rs = {k: ratio(*v) for k, v in pairs.items()}
-    record("TC-16", "Colour contrast: all main text/background pairs pass WCAG AA (≥ 4.5:1)", all(v >= 4.5 for v in rs.values()), ", ".join(f"{k} {v}:1" for k, v in rs.items()))
+    # T16 Colour contrast measured on the real pages (works for any theme)
+    CONTRAST_JS = """() => {
+      const parse = c => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(',').map(Number); return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}; };
+      const lum = ({r,g,b}) => { const f = v => { v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) return c; } return {r:255,g:255,b:255,a:1}; };
+      const out = [];
+      document.querySelectorAll('h1,h2,h3,p,li,a,button,label,span').forEach(el => {
+        if (!el.offsetParent || !el.textContent.trim()) return;
+        if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+        const cs = getComputedStyle(el);
+        if (cs.webkitTextFillColor && cs.webkitTextFillColor.includes('rgba(0, 0, 0, 0)')) return; // gradient text
+        const fg = parse(cs.color), bg = bgOf(el);
+        const L1 = lum(fg), L2 = lum(bg);
+        const ratio = (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+        const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
+        const need = (size >= 24 || (size >= 18.66 && bold)) ? 3 : 4.5;
+        out.push({t: el.textContent.trim().slice(0,30), ratio: Math.round(ratio*100)/100, need});
+      });
+      return out;
+    }"""
+    low, minimum, checked = [], 99, 0
+    for name in PAGES + ["404"]:
+        page.goto(f"{BASE}/{name}.html?lang=kk")
+        page.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('is-visible'))")
+        page.wait_for_timeout(700)
+        for r in page.evaluate(CONTRAST_JS):
+            checked += 1
+            minimum = min(minimum, r["ratio"])
+            if r["ratio"] < r["need"]:
+                low.append(f"{name}:'{r['t']}' {r['ratio']}:1")
+    record("TC-16", "Colour contrast: every visible text element on all pages passes WCAG AA (4.5:1, large text 3:1)", not low, f"{checked} text elements measured; lowest ratio {minimum}:1; failing: {low[:5] or 'none'}")
 
     # T17 UTF-8 and Kazakh letters
     raw_html = urllib.request.urlopen(BASE + "/index.html")

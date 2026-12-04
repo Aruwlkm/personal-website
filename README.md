@@ -4,7 +4,7 @@ A trilingual (Kazakh / Russian / English) personal website of a 3rd-year Informa
 at KBTU (School of Information Technology and Engineering). Built through a documented vibe-coding workflow
 and hosted on InfinityFree.
 
-- **Public URL:** `https://<your-subdomain>.freedev.app` *(fill in after deployment)*
+- **Public URL:** https://aruzhan-zhumabay.freedev.app
 - **Release tag:** `v1.0`
 - **AI tool used:** Claude (Anthropic), model Claude Opus 5.5, in the claude.ai app
 
@@ -23,12 +23,12 @@ site/                     ← everything that is uploaded to InfinityFree "htdoc
   .htaccess               HTTPS redirect, 404 page, security headers, blocks hidden files
   robots.txt
   messages/.htaccess      Blocks web access to saved messages
-  assets/css/style.css    All styles (dark-navy theme, responsive)
+  assets/css/style.css    All styles (minimalist white and blue theme, responsive)
   assets/js/i18n.js       ALL website text in kk / ru / en
   assets/js/main.js       Language switching, mobile menu, animations, form logic
   assets/img/favicon.svg
 docs/diagrams/            Mermaid sources (.mmd) + rendered PNGs, wireframes
-tests/run_tests.py        19 automated checks (Playwright + Chromium)
+tests/run_tests.py        19 automated checks (Playwright + Chromium); contrast is measured on the real pages
 tests/shots.py            Screenshots for the report
 AGENTS.md                 Instructions for AI coding agents working on this repo
 LICENSE

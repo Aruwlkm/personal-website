@@ -6,7 +6,7 @@
  */
 window.I18N = {
   en: {
-    person: { name: "Aruzhan Zhumabay", initials: "AZ" },
+    person: { name: "Zhumabay Aruzhan Berikkyzy", initials: "ZB" },
     nav: {
       home: "Home", education: "Education", portfolio: "Portfolio",
       activities: "Activities", plans: "Plans", contact: "Contact",
@@ -134,7 +134,7 @@ window.I18N = {
   },
 
   ru: {
-    person: { name: "Аружан Жумабай", initials: "АЖ" },
+    person: { name: "Жумабай Аружан Бериккызы", initials: "ЖБ" },
     nav: {
       home: "Главная", education: "Образование", portfolio: "Портфолио",
       activities: "Увлечения", plans: "Планы", contact: "Контакты",
@@ -262,7 +262,7 @@ window.I18N = {
   },
 
   kk: {
-    person: { name: "Аружан Жұмабай", initials: "АЖ" },
+    person: { name: "Жумабай Аружан Берикқызы", initials: "ЖБ" },
     nav: {
       home: "Басты бет", education: "Білім", portfolio: "Портфолио",
       activities: "Қызығушылықтар", plans: "Жоспарлар", contact: "Байланыс",
